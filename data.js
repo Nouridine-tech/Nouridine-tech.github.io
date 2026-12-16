@@ -6,7 +6,7 @@ const PORTFOLIO_DATA = {
     status: "Disponible : stage / alternance / premier poste",
     availabilityShort: "Disponible immédiatement",
     educationShort: "Licence Info. Appliquée à la Gestion, ISI Dakar",
-    cvUrl: "cv.pdf",
+    cvUrl: "CV_Idrissa_Soumana_Nouridine.pdf",
     githubUrl: "https://github.com/nouridine-tech",
     linkedinUrl: "https://www.linkedin.com/in/nouridine-idrissa-soumana-9029a1367",
     email: "nouridineidrissa6@gmail.com",
