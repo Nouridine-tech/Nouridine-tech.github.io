@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Idrissa Soumana Nouridine, Développeur Full-Stack Junior</title>
+  <meta name="description" content="Portfolio d'Idrissa Soumana Nouridine, développeur full-stack junior à Dakar : Laravel, Flutter, React, Big Data & Cloud.">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand"><span class="dot"></span>ISN</div>
+    <div class="navlinks" id="nav-links">
+      <a href="#profil"><span class="idx">·</span>Profil</a>
+      <a href="#projets"><span class="idx">·</span>Projets</a>
+      <a href="#competences"><span class="idx">·</span>Compétences</a>
+      <a href="#experience"><span class="idx">·</span>Expérience</a>
+      <a href="#contact"><span class="idx">·</span>Contact</a>
+    </div>
+    <button class="navtoggle" id="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap" style="border-bottom:none; padding-bottom:0;">
+    <div class="status-badge" id="hero-status"></div>
+    <h1>Je construis des produits financiers <span class="accent">qui tiennent la route.</span></h1>
+    <p class="hero-sub" id="hero-sub"></p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#contact">Me contacter</a>
+      <a class="btn btn-ghost" id="btn-cv" href="cv.pdf" download>Télécharger mon CV</a>
+      <a class="btn btn-ghost" id="btn-github" href="#" target="_blank" rel="noopener">GitHub →</a>
+    </div>
+
+    <div class="receipt">
+      <div class="receipt-head">
+        <span class="who">REÇU PROFIL CANDIDAT</span>
+        <span class="ref" id="receipt-ref"></span>
+      </div>
+      <div class="receipt-body" id="receipt-body"></div>
+    </div>
+  </section>
+
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker mono" id="ticker-track"></div>
+  </div>
+
+  <section id="profil" class="wrap">
+    <div class="eyebrow">Profil</div>
+    <h2 class="sec-title">D'une salle de classe à une app qui traite de vrais paiements.</h2>
+    <div class="about-grid">
+      <div id="about-bio"></div>
+      <ul class="fact-list" id="fact-list"></ul>
+    </div>
+  </section>
+
+  <section id="projets" class="wrap">
+    <div class="eyebrow">Projets</div>
+    <h2 class="sec-title">Deux projets, deux mondes techniques différents.</h2>
+    <p class="sec-lede">Un système financier temps réel construit en autonomie, et une application d'entreprise classique bâtie sans framework MVC pour apprendre les fondations.</p>
+    <div class="projects" id="projects-container"></div>
+  </section>
+
+  <section id="competences" class="wrap">
+    <div class="eyebrow">Compétences</div>
+    <h2 class="sec-title">Ce que je maîtrise, groupé par ce que ça sert à construire.</h2>
+    <div class="skill-groups" id="skills-container"></div>
+  </section>
+
+  <section id="experience" class="wrap">
+    <div class="eyebrow">Expérience</div>
+    <h2 class="sec-title">Formation & terrain.</h2>
+    <div id="experience-container"></div>
+  </section>
+
+  <section id="contact" class="contact wrap" style="border-bottom:none;">
+    <div class="eyebrow">Contact</div>
+    <h2 class="sec-title">Discutons de votre prochain projet ou de mon prochain poste.</h2>
+    <div class="contact-grid">
+      <ul class="contact-list" id="contact-list"></ul>
+      <div class="contact-note">
+        <p id="contact-note"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© <span id="footer-year"></span> Idrissa Soumana Nouridine</p>
+    <p id="footer-location"></p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
