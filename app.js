@@ -147,4 +147,39 @@ document.addEventListener("DOMContentLoaded", () => {
       navToggle.textContent = "☰";
     });
   });
+
+  // 10. Apparition douce des sections au défilement
+
+  // Vérifie si le visiteur a demandé de réduire les animations
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // On anime seulement si c'est permis et si le navigateur sait observer le défilement
+  if (!reduceMotion && "IntersectionObserver" in window) {
+
+    // Crée un observateur qui réagit quand une section entre dans l'écran
+    const observer = new IntersectionObserver(
+      (entries) => {
+        // Parcourt les sections dont la visibilité a changé
+        entries.forEach((entry) => {
+          // Si la section est visible
+          if (entry.isIntersecting) {
+            // On l'affiche
+            entry.target.classList.add("visible");
+            // On arrête de la surveiller : l'animation ne joue qu'une fois
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      // Déclenche un peu après l'entrée de la section par le bas de l'écran
+      { rootMargin: "0px 0px -60px 0px" }
+    );
+
+    // Prend toutes les sections, sauf celle du haut de page
+    document.querySelectorAll("section:not(.hero)").forEach((section) => {
+      // Cache la section au départ
+      section.classList.add("reveal");
+      // Commence à la surveiller
+      observer.observe(section);
+    });
+  }
 });

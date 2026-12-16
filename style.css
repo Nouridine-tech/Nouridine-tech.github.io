@@ -249,4 +249,35 @@ footer p{ margin:0; font-family:'IBM Plex Mono', monospace; font-size:11.5px; co
     .stack-grid{ grid-template-columns:1fr; }
     section{ padding:60px 0; }
     .hero{ padding:56px 0 30px; }
+    /* Permet au texte de passer à la ligne sur petit écran */
+  .line-item .label, .line-item .value{ white-space:normal; }
+  /* Aligne la valeur à droite */
+  .line-item .value{ text-align:right; }
+}
+
+/* Section cachée, placée un peu plus bas */
+.reveal{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .6s ease, transform .6s ease;
+}
+
+/* Section affichée à sa place normale */
+.reveal.visible{
+  opacity:1;
+  transform:none;
+}
+
+/* Prépare un mouvement fluide des cartes de projet */
+.project-card{
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+
+/* Effet au survol, seulement sur les appareils avec une souris */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  /* La carte monte légèrement et gagne une ombre */
+  .project-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 18px 40px -18px rgba(201,162,39,0.35);
+  }
 }

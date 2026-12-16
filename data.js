@@ -102,6 +102,12 @@ const PORTFOLIO_DATA = {
 
   experiences: [
     {
+      year: "2026",
+      title: "Licence en Informatique Appliquée à la Gestion des Entreprises (IAGE)",
+      org: "Institut Supérieur d'Informatique (ISI), Dakar Sénégal",
+      bullets: []
+    },
+    {
       year: "2025",
       title: "Stagiaire en Informatique, Développement d'application",
       org: "ANSI Niger (Agence Nationale pour la Société de l'Information), Service Informatique",
@@ -110,12 +116,6 @@ const PORTFOLIO_DATA = {
         "Modélisation complète du système d'information selon la méthode MERISE (dictionnaire de données, MCD, MLD, MCT, MOT)",
         "Implémentation de la base de données, des formulaires sécurisés et des états de suivi sous Microsoft Access et VBA"
       ]
-    },
-    {
-      year: "2026",
-      title: "Licence en Informatique Appliquée à la Gestion des Entreprises (IAGE)",
-      org: "Institut Supérieur d'Informatique (ISI), Dakar Sénégal",
-      bullets: []
     },
     {
       year: "2025",
