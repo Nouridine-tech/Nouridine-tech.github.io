@@ -1,5 +1,13 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const { profile, ticker, projects, skills, experiences } = PORTFOLIO_DATA;
+  // Lit la langue choisie (français par défaut)
+  let lang = "fr";
+  try { lang = localStorage.getItem("lang") || "fr"; } catch (e) {}
+
+  // Vrai si le site est en anglais
+  const en = lang === "en";
+
+  // Choisit les données dans la bonne langue (le lien du CV change avec elles)
+  const { profile, ticker, projects, skills, experiences } = en ? PORTFOLIO_DATA_EN : PORTFOLIO_DATA;
   const currentYear = new Date().getFullYear();
 
   // 1. Hero & Liens principaux
@@ -9,13 +17,14 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("btn-github").href = profile.githubUrl;
 
   // 2. Reçu Candidat
-  document.getElementById("receipt-ref").textContent = `RÉF. ISN-${currentYear}`;
+  document.getElementById("receipt-ref").textContent = `${en ? "REF." : "RÉF."} ISN-${currentYear}`;
   const receiptRows = [
-    { label: "Nom", value: profile.name },
-    { label: "Poste visé", value: profile.role },
-    { label: "Localisation", value: profile.location },
-    { label: "Formation", value: profile.educationShort },
-    { label: "Statut", value: profile.availabilityShort, highlight: true }
+    // Libellés du reçu (dans receiptRows)
+    { label: en ? "Name" : "Nom", value: profile.name },
+    { label: en ? "Target role" : "Poste visé", value: profile.role },
+    { label: en ? "Location" : "Localisation", value: profile.location },
+    { label: en ? "Education" : "Formation", value: profile.educationShort },
+    { label: en ? "Status" : "Statut", value: profile.availabilityShort, highlight: true }
   ];
   document.getElementById("receipt-body").innerHTML = receiptRows
     .map(
@@ -110,8 +119,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 8. Section Contact & Footer
   const contacts = [
     { k: "Email", label: profile.email, href: `mailto:${profile.email}` },
-    { k: "Téléphone", label: profile.phone, href: `tel:${profile.phone.replace(/\s+/g, "")}` },
-    { k: "GitHub", label: "Nouridine-tech", href: profile.githubUrl, external: true },
+    { k: en ? "Phone" : "Téléphone", label: profile.phone, href: `tel:${profile.phone.replace(/\s+/g, "")}` },    { k: "GitHub", label: "Nouridine-tech", href: profile.githubUrl, external: true },
     { k: "LinkedIn", label: "Nouridine Idrissa Soumana", href: profile.linkedinUrl, external: true }
   ];
   document.getElementById("contact-list").innerHTML = contacts
@@ -181,5 +189,53 @@ document.addEventListener("DOMContentLoaded", () => {
       // Commence à la surveiller
       observer.observe(section);
     });
+  }
+
+  // Récupère le bouton de langue
+  const langToggle = document.getElementById("lang-toggle");
+
+  // Affiche la langue vers laquelle on peut passer
+  langToggle.textContent = en ? "FR" : "EN";
+
+  // Au clic : enregistre l'autre langue puis recharge la page
+  langToggle.addEventListener("click", () => {
+    try { localStorage.setItem("lang", en ? "fr" : "en"); } catch (e) {}
+    location.reload();
+  });
+  
+  // Traduit les textes écrits dans index.html
+  if (en) {
+    // Indique que la page est en anglais
+    document.documentElement.lang = "en";
+    document.title = "Idrissa Soumana Nouridine, Junior Full-Stack Developer";
+
+    // Remplace le texte d'un élément
+    const setText = (selector, text) => {
+      document.querySelector(selector).textContent = text;
+    };
+
+    // Traduit le menu sans supprimer les points dorés
+    const menu = ["Profile", "Projects", "Skills", "Experience", "Contact"];
+    navLinks.querySelectorAll("a").forEach((link, i) => {
+      link.lastChild.textContent = menu[i];
+    });
+
+    // Haut de page
+    document.querySelector(".hero h1").innerHTML = 'I build financial products <span class="accent">that hold up.</span>';
+    setText('.hero-cta a[href="#contact"]', "Contact me");
+    setText("#btn-cv", "Download my CV");
+    setText(".receipt-head .who", "CANDIDATE PROFILE RECEIPT");
+
+    // Titres des sections
+    setText("#profil .eyebrow", "Profile");
+    setText("#profil .sec-title", "From the classroom to a mobile money app.");
+    setText("#projets .eyebrow", "Projects");
+    setText("#projets .sec-title", "Two projects, two different technical worlds.");
+    setText("#projets .sec-lede", "A financial system built on my own, and a classic business application built without an MVC framework to learn the fundamentals.");
+    setText("#competences .eyebrow", "Skills");
+    setText("#competences .sec-title", "What I work with, grouped by what it helps build.");
+    setText("#experience .eyebrow", "Experience");
+    setText("#experience .sec-title", "Education & fieldwork.");
+    setText("#contact .sec-title", "Let’s talk about your next project or my next job.");
   }
 });
