@@ -26,8 +26,8 @@ const PORTFOLIO_DATA = {
       { label: "Langues", value: "Français (courant) · Anglais (intermédiaire)" },
       { label: "Disponibilité", value: "Immédiate" }
     ],
-    contactNote:
-      "Ouvert aux opportunités en présentiel, hybride et à distance, développement web/logiciel, gestion de données, Big Data, Cloud ou support informatique. Réponse rapide garantie."
+      // Types de postes recherchés
+      contactNote: "Ouvert aux opportunités en présentiel, hybride et à distance : développement web/logiciel, gestion de données, Big Data, Cloud, support informatique ou bureautique. Réponse rapide garantie."
   },
 
   ticker: [

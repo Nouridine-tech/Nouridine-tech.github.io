@@ -27,8 +27,8 @@ const PORTFOLIO_DATA_EN = {
       { label: "Languages", value: "French (fluent) · English (intermediate)" },
       { label: "Availability", value: "Immediate" }
     ],
-    contactNote: "Open to on-site, hybrid and remote opportunities in web and software development, data management, Big Data, Cloud or IT support. I reply quickly."
-  },
+    // Types de postes recherchés
+    contactNote: "Open to on-site, hybrid and remote opportunities in web and software development, data management, Big Data, Cloud, IT support or office work. I reply quickly."  },
 
   // Bandeau défilant
   ticker: [
